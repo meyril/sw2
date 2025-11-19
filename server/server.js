@@ -1,3 +1,5 @@
+require('dotenv').config({ path: '../.env' });
+
 const express = require('express');
 const cors = require('cors');
 const app = express();
@@ -5,6 +7,19 @@ const port = 8080; // 프론트엔드 포트와 다르게 설정
 
 const mongoose = require('mongoose')
 const Mission = require('./models/Mission');
+
+const DB_URI = process.env.MONGO_URI;
+if (!DB_URI) {
+    console.error("🚨 환경 변수 MONGO_URI가 설정되지 않았습니다. .env 파일을 확인하세요.");
+    process.exit(1); // 환경 변수 없으면 서버 종료
+}
+mongoose.connect(DB_URI)
+  .then(() => {
+    console.log('MongoDB가 연결되었다');
+    initializeMissions();
+  })
+  .catch((err) => console.log('failed', err));
+
 const initialMissions = [
     { missionId: 1, title: "양치 컵 사용하기", rewardPoints: 10, type: "daily", description: "양치할 때 물을 틀어 놓지 않고 컵에 받아 사용하세요." },
     { missionId: 2, title: "대중교통 1회 이용", rewardPoints: 50, type: "daily", description: "하루에 한 번 대중교통을 이용하여 탄소 배출을 줄여보세요." },
@@ -25,12 +40,7 @@ async function initializeMissions() {
         console.error('🚨 미션 초기화 중 오류 발생:', error);
     }
 }
-mongoose.connect('mongodb+srv://meyril_db_user:test@sw2.0r9ihdp.mongodb.net/')
-  .then(() => {
-    console.log('MongoDB가 연결되었다');
-    initializeMissions();
-  })
-  .catch((err) => console.log('failed', err));
+
 
 app.use(cors()) // CORS 허용 (개발 단계에서 간편)
 app.use(express.json()) // 클라이언트가 보낸 JSON 데이터를 처리할 수 있도록 설정
