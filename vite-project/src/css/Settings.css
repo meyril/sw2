@@ -1,0 +1,79 @@
+/* src/css/Settings.css */
+
+/* .page-container와 .header는 공통 CSS에 정의되었다고 가정 */
+
+.settings-group {
+    margin-bottom: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    overflow: hidden; /* 경계선 처리를 위해 추가 */
+}
+
+.settings-title {
+    font-size: 16px;
+    color: #555;
+    padding: 10px 15px;
+    border-bottom: 1px solid #eee;
+    margin: 0;
+    background-color: #f9f9f9;
+}
+
+/* 🚨 Link 컴포넌트일 때 밑줄 제거 및 텍스트 색상 상속 방지 */
+.setting-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-decoration: none; /* Link 컴포넌트의 기본 밑줄 제거 */
+    color: #333; /* 텍스트 색상을 검정/진한 회색으로 강제 지정 */
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item:hover {
+    background-color: #f0f0f0;
+}
+
+.setting-icon {
+    margin-right: 15px;
+    color: #666;
+}
+
+.setting-label {
+    flex-grow: 1;
+    /* 💡 여기에 color: inherit; 이나 color: #333; 을 추가하면 파란색이 사라집니다. */
+    color: inherit; /* setting-item에 지정된 #333을 상속하도록 설정 */
+}
+
+.setting-arrow {
+    color: #aaa;
+    font-weight: bold;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+}
+
+.logout-button:hover {
+    background-color: #d32f2f;
+}
+
+.logout-icon {
+    margin-right: 10px;
+}

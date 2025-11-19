@@ -1,0 +1,235 @@
+/* Dashboard.css */
+
+/* 공통 컨테이너 스타일 (모든 페이지에 적용될 수 있는 기본 스타일) */
+.page-container {
+    padding: 20px 15px;
+    background-color: #f8f8f8;
+    min-height: calc(100vh - 60px); /* 60px는 하단 Nav Bar 높이 */
+    padding-bottom: 80px; /* 스크롤 시 하단바에 가려지지 않도록 추가 여백 */
+}
+
+
+.user-summary {
+    margin-bottom: 20px;
+}
+
+.welcome-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.points-card {
+    display: flex;
+    justify-content: space-around;
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px 0;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.point-item {
+    text-align: center;
+}
+
+.point-divider {
+    width: 1px;
+    background-color: #eee;
+    margin: 0 10px;
+}
+
+.point-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #388E3C;
+    margin: 5px 0 0;
+}
+
+.point-label {
+    font-size: 12px;
+    color: #777;
+    margin-top: 0;
+}
+
+.section-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-size: 18px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.mission-box, .status-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 16px;
+}
+
+.mission-title, .mission-reward {
+    margin: 0;
+}
+
+.mission-reward {
+    font-weight: bold;
+    color: #388E3C;
+}
+
+.mission-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.mission-button:hover {
+    background-color: #388E3C;
+}
+
+.info-button {
+    background-color: #03A9F4;
+}
+
+.info-button:hover {
+    background-color: #038dcc;
+}
+
+.status-box .status-icon {
+    margin-right: 10px;
+}
+
+.status-amber {
+    color: #FFC107;
+}
+
+.status-green {
+    color: #4CAF50;
+}
+
+.nav-padding-space {
+    height: 70px; /* 하단 Nav 높이 이상 */
+}
+
+/* src/components/Dashboard.css (추가/업데이트) */
+
+/* -------------------- 미션 섹션 헤더 수정 -------------------- */
+.mission-section .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.mission-section .header-buttons {
+    display: flex;
+    gap: 10px; /* 버튼 사이 간격 */
+    align-items: center;
+}
+
+/* -------------------- 리셋 버튼 스타일 -------------------- */
+.reset-button {
+    font-size: 14px;
+    color: #FF7043; /* 주황색 계열 (경고/리셋 느낌) */
+    font-weight: 500;
+    background: none;
+    border: 1px solid #FF7043;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 5px 10px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.reset-button:hover {
+    background-color: #FF7043;
+    color: white;
+}
+
+/* -------------------- 전체보기 버튼 스타일 (Link로 변경했으므로 수정) -------------------- */
+.view-all-button {
+    font-size: 14px;
+    color: #4CAF50;
+    font-weight: 500;
+    text-decoration: none; /* Link는 밑줄이 생길 수 있으므로 제거 */
+    padding: 5px 0;
+    transition: color 0.2s;
+}
+
+/* -------------------- DailyMissionBlock 완료 상태 (예시) -------------------- */
+.mission-block.completed {
+    border-left: 5px solid #4CAF50; /* 완료된 미션 시각적 강조 */
+    opacity: 0.8;
+}
+
+/* Dashboard.css (추가/수정 필요) */
+
+/* 1. 환경 요약 카드 스타일 */
+.environment-summary-card {
+    /* 배경색, 그림자 등 기존 section-card 스타일을 따라갑니다. */
+}
+
+/* 2. 날씨 통계 그룹 */
+.weather-stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 15px 0;
+    margin-bottom: 15px;
+    border-bottom: 1px dashed #ddd;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin: 5px 0 2px;
+    color: #333;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.stat-divider {
+    width: 1px;
+    height: 40px;
+    background-color: #eee;
+}
+
+/* 3. 미세먼지 상태 박스 */
+.air-quality-box {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.air-quality-box p {
+    margin: 0 0 0 10px;
+    font-size: 1em;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box; /* 💡 padding/border를 width 계산에 포함 */
+}

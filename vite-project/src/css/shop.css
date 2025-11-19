@@ -1,0 +1,140 @@
+/* src/css/Shop.css */
+
+.shop-container {
+    padding: 20px;
+    background-color: #f7f7f7;
+}
+
+.point-balance-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.current-points {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #4CAF50; /* 포인트 색상 */
+    margin-top: 5px;
+}
+
+.item-list-section {
+    margin-top: 30px;
+}
+
+.section-title {
+    font-size: 1.4em;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+}
+
+.shop-item-list {
+    display: grid;
+    gap: 15px;
+    /* 2열 레이아웃 */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); 
+}
+
+.shop-item-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.2s;
+}
+
+.shop-item-card:hover:not(.out-of-stock) {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.item-icon {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.item-name {
+    font-weight: 600;
+    margin: 5px 0;
+    color: #333;
+    font-size: 0.95em;
+    height: 38px; /* 텍스트 길이가 달라도 카드 크기 유지 */
+}
+
+.item-cost {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #FF9800; /* 포인트 비용 색상 */
+    margin-bottom: 10px;
+}
+
+.item-stock {
+    font-size: 0.8em;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.exchange-button {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.exchange-button:hover:not(:disabled) {
+    background-color: #45a049;
+}
+
+.exchange-button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* 상태별 카드 스타일 */
+.shop-item-card.out-of-stock {
+    opacity: 0.7;
+    border: 1px dashed #ccc;
+}
+.shop-item-card.out-of-stock .item-name {
+    text-decoration: line-through;
+}
+
+
+/* 메시지 스타일 */
+.exchange-message {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-align: center;
+    animation: fadeInOut 0.5s ease-in-out;
+}
+
+.exchange-message.success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.exchange-message.error {
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}

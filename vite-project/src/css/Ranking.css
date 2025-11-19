@@ -1,0 +1,165 @@
+/* src/css/Ranking.css */
+
+/* ==================================== */
+/* 1. 사용자 요약 카드 (My Ranking Card) */
+/* ==================================== */
+.ranking-card {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.my-ranking-card {
+    background-color: #e8f5e9; /* 연한 녹색 */
+    font-weight: bold;
+}
+
+.user-icon {
+    margin-right: 15px;
+    color: #388E3C;
+}
+
+.my-rank-text {
+    flex-grow: 1;
+    margin: 0;
+}
+
+/* ==================================== */
+/* 2. 랭킹 섹션 제목 및 구분선 */
+/* ==================================== */
+.ranking-section-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    color: #388e3c; /* 그린 톤 유지 */
+    margin: 25px 0 15px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #81c784;
+}
+
+.local-ranking-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4A148C; /* 지역 랭킹은 짙은 보라색으로 구분 */
+    border-bottom-color: #ce93d8;
+}
+
+.ranking-divider {
+    border: none;
+    border-top: 3px double #ccc;
+    margin: 30px 0;
+}
+
+/* ==================================== */
+/* 3. 랭킹 리스트 및 아이템 공통 */
+/* ==================================== */
+.ranking-list {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background-color: white;
+}
+
+.ranking-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.ranking-item:last-child {
+    border-bottom: none;
+}
+
+/* 현재 사용자 강조 */
+.ranking-item.is-me {
+    background-color: #c8e6c9 !important; /* 내 순위 배경색 강조 */
+    font-weight: bold;
+    color: #388E3C;
+    border-left: 5px solid #388E3C; /* 왼쪽 강조 선 */
+}
+
+.rank-num {
+    min-width: 40px; /* 1~3등 트로피와 랭크 번호 공간 확보 */
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    color: #555;
+    gap: 5px;
+    text-align: left;
+}
+
+.rank-name {
+    flex-grow: 1;
+    padding-left: 10px;
+}
+
+.rank-points {
+    font-weight: bold;
+    color: #388E3C;
+}
+
+/* 트로피 색상 */
+.trophy-icon.rank-1 {
+    color: gold;
+}
+
+.trophy-icon.rank-2 {
+    color: silver;
+}
+
+.trophy-icon.rank-3 {
+    color: #CD7F32; /* Bronze */
+}
+
+/* ==================================== */
+/* 4. 지역별 랭킹 전용 스타일 */
+/* ==================================== */
+.local-filter-control {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.local-select-dropdown {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    appearance: none;
+    background-color: #fff;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.local-ranking-list {
+    /* 지역 랭킹 리스트 자체는 기존 ranking-list 스타일 상속 */
+    background-color: #fcfcfc; /* 약간 다른 배경으로 구분 */
+}
+
+/* 지역 랭킹 아이템 배경 색상 구분 */
+.local-ranking-list .ranking-item {
+    background-color: #f3e5f5; /* 연한 보라색 배경 */
+}
+
+.local-ranking-list .ranking-item:hover {
+    background-color: #e6ceff;
+}
+
+/* is-me 클래스가 local-ranking-list 내에서 적용될 때의 배경색 재정의 */
+.local-ranking-list .ranking-item.is-me {
+    background-color: #D1C4E9 !important; /* 조금 더 진한 보라색 계열로 강조 */
+    border-left-color: #673AB7; /* 짙은 보라색 강조 선 */
+    color: #333;
+}
+
+.no-data-text {
+    text-align: center;
+    color: #999;
+    padding: 20px 0;
+    font-style: italic;
+}

@@ -1,0 +1,17 @@
+.App { 
+    max-width: 420px; /* 👈 하단바와 동일한 폭 */
+    margin: 0 auto;   /* 👈 중앙 정렬 */
+    min-height: 100vh;
+    background-color: white;
+    /* ... 다른 스타일 ... */
+}
+
+/* 2. 메인 콘텐츠 영역에도 같은 폭과 정렬을 상속/유지 */
+.main-content {
+    /* 폭은 .App에서 상속받지만, 고정된 하단바와 겹치지 않도록 padding을 줍니다. */
+    width: 100%; 
+    box-sizing: border-box; /* padding이 전체 폭에 영향을 주지 않도록 설정 */
+    
+    /* 💡 만약 .App에서 width/max-width가 적용되지 않았다면, 여기서 재확인 */
+    max-width: inherit; /* 부모 요소의 max-width를 상속받게 함 */
+}

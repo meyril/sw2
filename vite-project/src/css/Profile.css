@@ -1,0 +1,159 @@
+/* src/css/Profile.css */
+
+/* ==================================== */
+/* 1. 기본 레이아웃 및 헤더 스타일 */
+/* ==================================== */
+.profile-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #f7f7f7;
+    min-height: 100vh;
+}
+
+.header {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #388e3c; /* 다크 그린 */
+    margin-bottom: 25px;
+    border-bottom: 3px solid #81c784; /* 라이트 그린 */
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+/* ==================================== */
+/* 2. 프로필 카드 및 기본 정보 */
+/* ==================================== */
+.profile-card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    margin-bottom: 15px;
+}
+
+.profile-username {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.profile-email {
+    font-size: 0.9em;
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* --- 등급 및 포인트 요약 통계 --- */
+.profile-stats-summary {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 20px;
+    border-top: 1px dashed #eee;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin: 5px 0 2px;
+}
+
+.stat-label {
+    font-size: 0.8em;
+    color: #666;
+}
+
+/* ==================================== */
+/* 3. 활동 상세 내역 */
+/* ==================================== */
+.activity-details {
+    background-color: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 1.3em;
+    color: #333;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dotted #eee;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-label {
+    flex-grow: 1;
+    margin-left: 10px;
+    color: #555;
+}
+
+.detail-value {
+    font-weight: bold;
+    color: #333;
+}
+
+/* ==================================== */
+/* 4. 액션 버튼 및 비로그인 상태 */
+/* ==================================== */
+.edit-button-link {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: #4CAF50; /* 메인 그린 */
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.edit-button-link:hover {
+    background-color: #388e3c; /* 짙은 그린 */
+}
+
+/* --- 비로그인 상태 메시지 --- */
+.not-logged-in {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.login-button-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 30px;
+    background-color: #007bff; /* 파란색 (로그인 유도 색상) */
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.nav-padding-space {
+    height: 80px; /* 하단 네비게이션바 높이만큼 공간 확보 */
+}
